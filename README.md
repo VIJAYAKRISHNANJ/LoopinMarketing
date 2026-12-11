@@ -10,11 +10,12 @@ The corporate website for LoopIn Marketing (loopinmarketing.com), built to the
 
 ## Build status
 
-| Phase                                   | Status                                   |
-| --------------------------------------- | ---------------------------------------- |
-| 1. Hosting, domain and accounts         | In progress (project team, in Hostinger) |
-| 2. Next.js foundation and design system | Code done; deploy and test gate pending  |
-| 3–15                                    | Not started                              |
+| Phase                                   | Status                                     |
+| --------------------------------------- | ------------------------------------------ |
+| 1. Hosting, domain and accounts         | In progress (project team, in Hostinger)   |
+| 2. Next.js foundation and design system | Done; staging deploy pending (Hostinger)   |
+| 3. Global layout and shared components  | Done; staging and real-phone check pending |
+| 4–15                                    | Not started                                |
 
 ## Requirements
 
