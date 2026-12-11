@@ -149,7 +149,7 @@ export default function StyleGuidePage() {
   const hex = Object.fromEntries(colors.map((c) => [c.name, c.value]));
 
   return (
-    <main className="container-page py-section-md">
+    <div className="container-page py-section-md">
       <header className="pb-gutter-2xl">
         <p className="font-label text-label-sm text-gold uppercase">Internal · not indexed</p>
         <h1 className="mt-gutter-md font-display text-display-md-mobile md:text-display-md">
@@ -272,6 +272,6 @@ export default function StyleGuidePage() {
           ))}
         </div>
       </Block>
-    </main>
+    </div>
   );
 }

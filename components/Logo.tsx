@@ -28,7 +28,7 @@ export function Logo({ className = "", onClick }: { className?: string; onClick?
       href="/"
       onClick={onClick}
       aria-label={`${site.name}, home`}
-      className={`flex shrink-0 items-center gap-gutter-sm ${className}`}
+      className={`flex min-h-11 shrink-0 items-center gap-gutter-sm ${className}`}
     >
       <LogoMark />
       <span className="font-headline text-title-md tracking-tight text-on-surface">

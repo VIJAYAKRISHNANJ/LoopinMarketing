@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant, Instrument_Sans, Mulish } from "next/font/google";
 
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SiteHeader } from "@/components/layout/SiteHeader";
 import { isProduction, site, siteUrl } from "@/lib/site";
 import "@/styles/globals.css";
 
@@ -69,7 +71,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${mulish.variable} ${instrumentSans.variable} ${cormorant.variable}`}
     >
-      <body className="flex min-h-dvh flex-col">{children}</body>
+      <body className="flex min-h-dvh flex-col">
+        {/* First focusable element on every page (NFR-04). */}
+        <a
+          href="#main"
+          className="sr-only rounded bg-gold px-gutter-md py-gutter-sm font-label text-label-lg text-on-gold focus:not-sr-only focus:fixed focus:top-gutter-sm focus:left-gutter-sm focus:z-50"
+        >
+          Skip to content
+        </a>
+        <SiteHeader />
+        <main id="main" tabIndex={-1} className="flex flex-1 flex-col focus:outline-none">
+          {children}
+        </main>
+        <SiteFooter />
+      </body>
     </html>
   );
 }

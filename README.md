@@ -48,9 +48,12 @@ Then open http://localhost:3000. The design system page is at http://localhost:3
 
 ```text
 app/          Routes (pages), layouts, metadata files (favicon, social image, manifest)
-components/   Reusable UI: Logo, Button, the icon set (components/icons)
+components/   Reusable UI: Logo, layout (header, menu, footer), ui (Button, Section,
+              Container, CtaBand, Card, Breadcrumbs, Skeleton, ErrorMessage,
+              PlaceholderImage) and the icon set (components/icons)
 lib/          Site settings and helper code (later: the WordPress data layer)
-data/         Static content files (Phase 6: the services list)
+data/         Site content: services list, navigation, contact details
+proxy.ts      Returns a real 404 status for unknown service URLs
 styles/       globals.css: design tokens and base styles
 brand/        Source logo files used to generate icons
 scripts/      One-off developer scripts

@@ -3,7 +3,7 @@ import Image from "next/image";
 // Temporary holding page. The real homepage is built in Phase 4.
 export default function HomePage() {
   return (
-    <main className="container-page flex flex-1 flex-col items-center justify-center py-section-lg text-center">
+    <div className="container-page flex flex-1 flex-col items-center justify-center py-section-lg text-center">
       <Image
         src="/brand/logo-full.png"
         alt="LoopIn Marketing"
@@ -18,6 +18,6 @@ export default function HomePage() {
       <p className="mt-gutter-md max-w-prose text-body-lg text-on-surface-muted">
         We&apos;re building something new. Please check back soon.
       </p>
-    </main>
+    </div>
   );
 }
