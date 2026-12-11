@@ -59,22 +59,36 @@ public/       Static files served as-is (icons)
 
 ## Design system
 
-- **Tokens:** every colour, font size, spacing value, radius, breakpoint and animation
-  timing is defined once in `styles/globals.css`. Tailwind turns each into a class, for
-  example `bg-gold`, `text-h2` or `rounded-lg`. Don't hard-code colours or sizes in components.
-- **Fonts:** Cormorant for headings and Instrument Sans for body text. `next/font` downloads
-  them at build time and serves them from our own domain with `font-display: swap`.
-- **Icons:** Lucide only, as inline SVG. Import them from `@/components/icons`.
-- **Style guide:** `/style-guide` shows every colour (with its contrast ratio), the type
-  scale, buttons and icons. It isn't linked from the menu and is never indexed.
+- **Tokens:** copied exactly from the approved Stitch screens (same names and values) into
+  `styles/globals.css`. Tailwind turns each into a class, so classes from the Stitch HTML
+  work unchanged, for example `bg-surface`, `text-on-surface-muted`, `text-label-lg`,
+  `px-gutter-lg`, `py-section-lg` or `rounded`. Don't hard-code colours or sizes in components.
+- **Colours:** obsidian `#050505` background, charcoal `#151515` sections, gold `#F5C518`
+  accent (gold-soft `#FFE08B` on hover), muted text `#A5A5A5`, borders `#313030`.
+- **Fonts:** Mulish (headings), Instrument Sans (body and labels), Cormorant (serif accents).
+  `next/font` downloads them at build time and serves them from our own domain with
+  `font-display: swap`.
+- **Icons:** Lucide only, as inline SVG (it replaces the Material Symbols icon font used in
+  the Stitch HTML). Import icons from `@/components/icons`.
+- **Style guide:** `/style-guide` shows every colour (with its contrast ratio), the full type
+  scale, buttons, icons, spacing and radius. It isn't linked from the menu and is never indexed.
 
-> **Placeholder values.** The colours, fonts, logo and social image are placeholders based
-> on the FRD's description (black, charcoal, golden yellow). Before the Phase 2 gate, replace
-> them with the exact values from the approved Stitch HTML and the client's logo:
->
-> 1. Update the colour and font values in `styles/globals.css` (and the fonts in `app/layout.tsx`).
-> 2. Replace `brand/logo-mark.svg` and the `Logo` component in `components/Logo.tsx`.
-> 3. Run `npm run brand:assets` and commit the generated files.
+### Intentional differences from the Stitch HTML
+
+- **Logo:** Stitch shows a two-circle placeholder mark. The site uses the client's real
+  infinity logo instead.
+- **Button height:** the small Stitch button is 36px tall. It's raised to 44px minimum so it
+  meets the FRD's tap-target rule (NFR-02).
+- **Our Work:** the Stitch navigation includes Our Work, which the FRD removes from scope.
+
+### Logo files (temporary)
+
+`brand/logo-mark.png` and `brand/logo-full.png` were cut from a screenshot of the live site,
+so they're small (240px wide). To replace them with the original logo:
+
+1. Put the original files in `brand/` with the same names (transparent PNG at 1024px or wider).
+2. Run `npm run brand:assets` to rebuild the favicons, header logo and social image.
+3. Commit the changes.
 
 ## Environment variables
 

@@ -1,23 +1,32 @@
 import Link from "next/link";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 
-type Variant = "primary" | "secondary" | "ghost";
+/**
+ * Buttons as designed in Stitch.
+ * - primary:   gold fill, dark text, gold-soft on hover
+ * - secondary: outline, gold on hover (Stitch's icon-button style, for second actions)
+ * - text:      gold text link with a trailing arrow, e.g. "Learn More →"
+ */
+type Variant = "primary" | "secondary" | "text";
+/** md = header button (px-gutter-lg py-gutter-sm), lg = page CTA (px-gutter-xl py-gutter-md). */
 type Size = "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-pill font-semibold whitespace-nowrap " +
-  "transition-colors duration-200 disabled:pointer-events-none disabled:opacity-50 " +
-  "min-h-11"; // at least 44px tall for touch (NFR-02)
+  "inline-flex items-center justify-center gap-gutter-sm font-label text-label-lg whitespace-nowrap " +
+  "transition-colors duration-state-change ease-state-change " +
+  "disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-gold text-black hover:bg-gold-bright active:bg-gold-deep",
-  secondary: "border border-white/30 text-white hover:border-gold hover:text-gold",
-  ghost: "text-gold hover:text-gold-bright underline-offset-4 hover:underline px-0!",
+  primary: "rounded bg-gold text-on-gold hover:bg-gold-soft",
+  secondary:
+    "rounded border border-border-subtle text-on-surface hover:border-gold hover:text-gold",
+  text: "gap-gutter-xs text-gold hover:text-gold-soft",
 };
 
+// min-h-11 keeps tap targets at least 44px tall (NFR-02); Stitch's md button is 36px.
 const sizes: Record<Size, string> = {
-  md: "px-6 text-small",
-  lg: "px-8 min-h-13 text-body",
+  md: "min-h-11 px-gutter-lg py-gutter-sm",
+  lg: "min-h-11 px-gutter-xl py-gutter-md",
 };
 
 type CommonProps = {
@@ -42,7 +51,8 @@ export type ButtonProps = LinkButtonProps | NativeButtonProps;
 /** Renders a Next.js <Link> when given href, otherwise a <button>. */
 export function Button(props: ButtonProps) {
   const { variant = "primary", size = "md", className = "", children } = props;
-  const classes = `${base} ${variants[variant]} ${sizes[size]} ${className}`;
+  const sizeClass = variant === "text" ? "" : sizes[size];
+  const classes = `${base} ${variants[variant]} ${sizeClass} ${className}`;
 
   if (props.href !== undefined) {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars

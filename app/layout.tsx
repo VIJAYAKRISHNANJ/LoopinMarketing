@@ -1,22 +1,32 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant, Instrument_Sans } from "next/font/google";
+import { Cormorant, Instrument_Sans, Mulish } from "next/font/google";
 
 import { isProduction, site, siteUrl } from "@/lib/site";
 import "@/styles/globals.css";
 
-// next/font downloads these at build time and serves them from our own domain,
-// so visitors never contact Google (self-hosted, font-display: swap).
-const cormorant = Cormorant({
+// Fonts from the Stitch designs. next/font downloads them at build time and
+// serves them from our own domain, so visitors never contact Google
+// (self-hosted, font-display: swap). Only the weights the designs use are loaded.
+const mulish = Mulish({
   subsets: ["latin"],
-  weight: ["500", "600"],
+  weight: ["500", "600", "700"],
   display: "swap",
-  variable: "--font-cormorant",
+  variable: "--font-mulish",
 });
 
 const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   display: "swap",
   variable: "--font-instrument-sans",
+});
+
+const cormorant = Cormorant({
+  subsets: ["latin"],
+  weight: "500",
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-cormorant",
 });
 
 export const metadata: Metadata = {
@@ -49,13 +59,16 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: "#050505",
   colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${instrumentSans.variable}`}>
+    <html
+      lang="en"
+      className={`${mulish.variable} ${instrumentSans.variable} ${cormorant.variable}`}
+    >
       <body className="flex min-h-dvh flex-col">{children}</body>
     </html>
   );

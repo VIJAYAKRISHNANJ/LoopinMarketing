@@ -1,42 +1,38 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { site } from "@/lib/site";
 
 /**
- * PLACEHOLDER logo: replace the mark and wordmark with the client's SVG logo
- * (FRD section 15). Keep the link to "/" and the accessible name.
+ * The LoopIn infinity mark.
+ * TEMPORARY: public/brand/logo-mark.png was cut from a screenshot of the live
+ * site. Replace it with the original logo file and run `npm run brand:assets`.
  */
-export function LogoMark({ className = "size-9" }: { className?: string }) {
+export function LogoMark({ className = "h-7 w-auto" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 64 64" className={className} aria-hidden="true" focusable="false">
-      <rect width="64" height="64" rx="14" fill="var(--color-black)" />
-      <path
-        d="M44.5 21.5A16 16 0 1 0 48 32"
-        fill="none"
-        stroke="var(--color-gold)"
-        strokeWidth="6"
-        strokeLinecap="round"
-      />
-      <circle cx="32" cy="32" r="5" fill="var(--color-gold)" />
-    </svg>
+    <Image
+      src="/brand/logo-mark.png"
+      alt=""
+      width={240}
+      height={102}
+      priority
+      className={className}
+    />
   );
 }
 
-export function Logo({ className = "" }: { className?: string }) {
+/** Header/footer logo: mark + wordmark, laid out as in the Stitch header. */
+export function Logo({ className = "", onClick }: { className?: string; onClick?: () => void }) {
   return (
     <Link
       href="/"
+      onClick={onClick}
       aria-label={`${site.name}, home`}
-      className={`inline-flex items-center gap-3 ${className}`}
+      className={`flex shrink-0 items-center gap-gutter-sm ${className}`}
     >
       <LogoMark />
-      <span className="flex flex-col leading-none">
-        <span className="font-display text-2xl font-semibold tracking-tight text-white">
-          LoopIn
-        </span>
-        <span className="mt-1 text-[0.625rem] font-semibold tracking-[0.3em] text-grey uppercase">
-          Marketing
-        </span>
+      <span className="font-headline text-title-md tracking-tight text-on-surface">
+        LOOPIN <span className="font-normal text-on-surface-muted">MARKETING</span>
       </span>
     </Link>
   );
