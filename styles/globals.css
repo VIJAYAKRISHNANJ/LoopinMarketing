@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+/*
+ * LoopIn Marketing design tokens (FRD NFR-01, NFR-01.3).
+ *
+ * This file is the single source of truth for colours, type, spacing, radius,
+ * breakpoints and motion. Tailwind turns every token below into utilities,
+ * e.g. --color-gold -> bg-gold / text-gold, --text-h2 -> text-h2.
+ *
+ * STATUS: placeholder values taken from the FRD's description (black, charcoal,
+ * golden yellow). Replace them with the exact values from the approved Stitch
+ * HTML before the Phase 2 gate ("colours and fonts match Stitch side by side").
+ * The /style-guide page reads the colours from this file, so it updates itself.
+ */
+
+@theme {
+  /* Reset Tailwind's default palette so only brand colours exist. */
+  --color-*: initial;
+
+  /* Colours ------------------------------------------------------------- */
+  --color-black: #000000; /* primary background */
+  --color-ink: #0a0a0a; /* page background, near-black */
+  --color-charcoal: #141414; /* secondary background, sections */
+  --color-charcoal-raised: #1e1e1e; /* cards, inputs */
+  --color-line: #2e2e2e; /* borders, dividers */
+  --color-gold: #f2c14e; /* accent: buttons, links, highlights */
+  --color-gold-bright: #f7d27c; /* accent hover */
+  --color-gold-deep: #b8892a; /* accent on light surfaces, pressed */
+  --color-white: #ffffff; /* main text */
+  --color-grey: #a8a8a8; /* secondary text */
+  --color-grey-dim: #808080; /* meta text, large text and UI only */
+  --color-error: #ff6b6b; /* form errors */
+  --color-success: #5fd38d; /* form success */
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Fonts (set by next/font in app/layout.tsx) ------------------------- */
+  --font-display: var(--font-cormorant), "Times New Roman", serif;
+  --font-sans: var(--font-instrument-sans), system-ui, sans-serif;
+
+  /* Type scale: fluid for headings, at least 16px for body (NFR-02) ---- */
+  --text-display: clamp(2.75rem, 1.6rem + 4.8vw, 5.5rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.02em;
+  --text-h1: clamp(2.25rem, 1.5rem + 3.2vw, 4rem);
+  --text-h1--line-height: 1.05;
+  --text-h1--letter-spacing: -0.015em;
+  --text-h2: clamp(1.875rem, 1.4rem + 2vw, 3rem);
+  --text-h2--line-height: 1.1;
+  --text-h2--letter-spacing: -0.01em;
+  --text-h3: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  --text-h3--line-height: 1.25;
+  --text-h4: 1.25rem;
+  --text-h4--line-height: 1.35;
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.7;
+  --text-body: 1rem;
+  --text-body--line-height: 1.7;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.55;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.4;
+  --text-eyebrow--letter-spacing: 0.18em;
+
+  /* Spacing: Tailwind's 4px scale (p-4 = 16px) plus section rhythm ------ */
+  --spacing: 0.25rem;
+  --spacing-section: clamp(4rem, 2.5rem + 6vw, 8rem);
+  --spacing-gutter: clamp(1.25rem, 0.75rem + 2vw, 2.5rem);
+
+  /* Radius --------------------------------------------------------------- */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-pill: 9999px;
+
+  /* Breakpoints (FRD test widths: 360, 390, 768, 1024, 1280, 1440) ------- */
+  --breakpoint-*: initial;
+  --breakpoint-sm: 40rem; /* 640px */
+  --breakpoint-md: 48rem; /* 768px */
+  --breakpoint-lg: 64rem; /* 1024px: mobile menu below this (GC-01.5) */
+  --breakpoint-xl: 80rem; /* 1280px */
+  --breakpoint-2xl: 90rem; /* 1440px */
+
+  /* Layout */
+  --container-content: 80rem; /* max page width, 1280px */
+  --container-prose: 45rem; /* long text, ~70 characters per line */
+
+  /* Motion: subtle and under 400ms (NFR-01.4) ---------------------------- */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-white);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  h4 {
+    font-family: var(--font-sans);
+    font-weight: 600;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-black);
+  }
+
+  /* Visible focus for keyboard users on every interactive element (NFR-04). */
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Turn animations off when the visitor asks for reduced motion (NFR-01.4). */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: var(--container-content);
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--text-eyebrow);
+  line-height: var(--text-eyebrow--line-height);
+  letter-spacing: var(--text-eyebrow--letter-spacing);
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--color-gold);
+}
