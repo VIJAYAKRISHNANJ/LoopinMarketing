@@ -465,9 +465,19 @@ textarea {
 	margin-bottom: 0;
 }
 
+.loopin-hero__sub {
+	margin-top: 24px;
+	margin-bottom: 0;
+	color: var(--wp--preset--color--white);
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--headline);
+	font-weight: 600;
+	line-height: 1.35;
+}
+
 .loopin-hero__intro {
 	max-width: 620px !important;
-	margin-top: 24px;
+	margin-top: 16px;
 	font-size: var(--wp--preset--font-size--large);
 	line-height: 1.6;
 }
@@ -519,6 +529,74 @@ textarea {
 	line-height: 1.55;
 }
 
+/* Home: text on top, "Explore ..." link underneath */
+.loopin-service-row--stacked {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 12px;
+}
+
+.loopin-service-row--stacked .loopin-service-row__summary {
+	margin-top: 6px;
+}
+
+.loopin-badge {
+	display: inline-block;
+	margin-left: 8px;
+	padding: 2px 8px;
+	border: 1px solid var(--wp--preset--color--gold);
+	border-radius: 4px;
+	color: var(--wp--preset--color--gold);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	line-height: 1.5;
+	text-transform: uppercase;
+	vertical-align: 3px;
+}
+
+/* Blogs page: short gold tagline under the intro */
+.loopin-page-intro .loopin-page-intro__tagline {
+	margin-top: 20px;
+	margin-bottom: 0;
+	color: var(--wp--preset--color--gold);
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--title);
+	font-weight: 600;
+	letter-spacing: 0.02em;
+}
+
+/* ---------- How we work (Home) ---------- */
+
+.loopin-process__intro {
+	max-width: 620px;
+	margin-top: 16px;
+	margin-bottom: 0;
+}
+
+.loopin-process__grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: var(--wp--preset--spacing--50);
+}
+
+.loopin-process__grid > * {
+	margin-block-start: 0 !important;
+}
+
+@media (max-width: 1023px) {
+	.loopin-process__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 599px) {
+	.loopin-process__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
 /* ---------- Why choose us ---------- */
 
 .loopin-why__head {
@@ -549,6 +627,210 @@ textarea {
 	margin: 0;
 	font-size: var(--wp--preset--font-size--small);
 	line-height: 1.6;
+}
+
+/* Home: intro under the heading, three numbered cards */
+.loopin-why__head h2 {
+	margin-bottom: 0;
+}
+
+.loopin-why__intro {
+	max-width: 620px;
+	margin-top: 16px;
+	margin-bottom: 0;
+}
+
+.loopin-why__grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--wp--preset--spacing--50);
+}
+
+.loopin-why__grid > * {
+	margin-block-start: 0 !important;
+}
+
+.loopin-why .loopin-why__card {
+	padding: 32px 28px;
+	background: var(--wp--preset--color--surface);
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: 4px;
+	outline: none;
+	transition: opacity 750ms ease-out, transform 300ms cubic-bezier(0.2, 0, 0, 1), border-color 300ms ease-out;
+}
+
+/* Small lift and gold edge on hover only (nothing happens on click), like the rest of the site */
+.loopin-why .loopin-why__card:hover {
+	transform: translateY(-4px);
+	border-color: var(--wp--preset--color--gold);
+}
+
+.loopin-why__card .loopin-why__title,
+.loopin-trust__title {
+	transition: color 200ms ease-out;
+}
+
+.loopin-why__card:hover .loopin-why__title,
+.loopin-trust__item:hover .loopin-trust__title {
+	color: var(--wp--preset--color--gold);
+}
+
+.loopin-why__card p.loopin-steps__number {
+	margin: 0 0 12px;
+	font-size: var(--wp--preset--font-size--headline);
+	line-height: 1.2;
+}
+
+.loopin-why__card .loopin-why__title {
+	margin-bottom: 10px;
+}
+
+@media (max-width: 1023px) {
+	.loopin-why__grid {
+		grid-template-columns: minmax(0, 1fr);
+		max-width: 640px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.loopin-why .loopin-why__card:hover,
+	.loopin-trust__item:hover {
+		transform: none;
+	}
+}
+
+/* ---------- Trust strip (Home, under the hero) ---------- */
+
+.loopin-trust {
+	padding-top: var(--wp--preset--spacing--60);
+	padding-bottom: var(--wp--preset--spacing--60);
+	background: var(--wp--preset--color--surface);
+	border-top: 1px solid var(--wp--preset--color--border);
+	border-bottom: 1px solid var(--wp--preset--color--border);
+}
+
+.loopin-trust__grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: var(--wp--preset--spacing--50);
+}
+
+.loopin-trust__grid > * {
+	margin-block-start: 0 !important;
+}
+
+.loopin-trust__item {
+	padding-left: 20px;
+	border-left: 2px solid var(--wp--preset--color--gold);
+	transition: transform 300ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.loopin-trust__item:hover {
+	transform: translateY(-4px);
+}
+
+.loopin-trust__title {
+	margin: 0 0 6px;
+	font-size: var(--wp--preset--font-size--title);
+	line-height: 1.35;
+	letter-spacing: 0;
+}
+
+.loopin-trust__text {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.6;
+}
+
+@media (max-width: 1023px) {
+	.loopin-trust__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 599px) {
+	.loopin-trust__grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--wp--preset--spacing--40);
+	}
+}
+
+/* ---------- FAQ (Home) ---------- */
+
+.loopin-faq__columns {
+	gap: var(--wp--preset--spacing--70);
+}
+
+.loopin-faq__list > * + * {
+	margin-block-start: 0;
+}
+
+.loopin-faq__item {
+	border-bottom: 1px solid var(--wp--preset--color--border);
+}
+
+.loopin-faq__item:first-child {
+	border-top: 1px solid var(--wp--preset--color--border);
+}
+
+.loopin-faq__item summary {
+	position: relative;
+	padding: 22px 44px 22px 0;
+	color: var(--wp--preset--color--white);
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--title);
+	font-weight: 600;
+	line-height: 1.4;
+	list-style: none;
+	cursor: pointer;
+	transition: color 200ms ease-out;
+}
+
+.loopin-faq__item summary::-webkit-details-marker {
+	display: none;
+}
+
+/* Plus sign that turns into a minus when open */
+.loopin-faq__item summary::before,
+.loopin-faq__item summary::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	right: 8px;
+	width: 16px;
+	height: 2px;
+	background: var(--wp--preset--color--gold);
+	transition: transform 250ms ease-out;
+}
+
+.loopin-faq__item summary::after {
+	transform: rotate(90deg);
+}
+
+.loopin-faq__item[open] summary::after {
+	transform: rotate(0deg);
+}
+
+.loopin-faq__item summary:hover,
+.loopin-faq__item[open] summary {
+	color: var(--wp--preset--color--gold);
+}
+
+.loopin-faq__item p {
+	margin: 0;
+	padding: 0 44px 24px 0;
+	font-size: var(--wp--preset--font-size--medium);
+	line-height: 1.7;
+}
+
+@media (max-width: 781px) {
+	.loopin-faq__columns {
+		gap: var(--wp--preset--spacing--50);
+	}
+
+	.loopin-faq__item summary {
+		font-size: 17px;
+	}
 }
 
 /* ---------- Latest blogs ---------- */
@@ -632,6 +914,16 @@ textarea {
 
 .loopin-cta__text p {
 	margin: 0;
+}
+
+.loopin-cta__text--wide {
+	max-width: 720px;
+}
+
+.loopin-cta__text .loopin-cta__lead {
+	margin-bottom: 8px;
+	color: var(--wp--preset--color--white);
+	font-size: var(--wp--preset--font-size--large);
 }
 
 /* ---------- Phones and tablets ---------- */
@@ -1851,6 +2143,94 @@ html.loopin-promo-open {
 	overflow: hidden;
 }
 
+.loopin-promo__dismiss {
+	margin-top: 16px;
+	padding: 4px 8px;
+	border: 0;
+	background: transparent;
+	color: var(--wp--preset--color--muted);
+	font-family: inherit;
+	font-size: var(--wp--preset--font-size--small);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	cursor: pointer;
+}
+
+.loopin-promo__dismiss:hover {
+	color: var(--wp--preset--color--white);
+}
+
+/* Phones: slim banner fixed to the bottom, no dark backdrop, page stays usable */
+.loopin-promo.is-banner {
+	inset: auto 0 0 0;
+	padding: 0;
+	display: block;
+}
+
+.loopin-promo.is-banner .loopin-promo__backdrop,
+.loopin-promo.is-banner .loopin-promo__content p,
+.loopin-promo.is-banner .loopin-promo__dismiss {
+	display: none;
+}
+
+.loopin-promo.is-banner .loopin-promo__box {
+	box-sizing: border-box;
+	max-width: none;
+	padding: 12px 48px 12px 16px;
+	border-width: 3px 0 0;
+	border-radius: 0;
+	text-align: left;
+	transform: translateY(100%);
+	box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.loopin-promo.is-banner.is-open .loopin-promo__box {
+	transform: none;
+}
+
+.loopin-promo.is-banner .loopin-promo__content {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+}
+
+.loopin-promo.is-banner .loopin-promo__content h2 {
+	flex: 1 1 140px;
+	margin: 0;
+	font-size: 17px;
+	line-height: 1.3;
+}
+
+.loopin-promo.is-banner .loopin-promo__content h2 em {
+	font-size: 1.15em;
+}
+
+.loopin-promo.is-banner .loopin-promo__content .wp-block-buttons {
+	margin: 0;
+}
+
+.loopin-promo.is-banner .wp-block-button__link {
+	padding: 10px 14px;
+	font-size: 14px;
+	white-space: nowrap;
+}
+
+.loopin-promo.is-banner .loopin-promo__close {
+	top: 50%;
+	right: 6px;
+	transform: translateY(-50%);
+}
+
+/* Keep the page bottom and the WhatsApp button clear of the banner */
+html.loopin-promo-banner body {
+	padding-bottom: 120px;
+}
+
+html.loopin-promo-banner .loopin-wa {
+	bottom: 124px;
+}
+
 /* ==========================================================================
    Minimal motion (scroll reveal, press and hover feedback)
    ========================================================================== */
@@ -2009,9 +2389,10 @@ html {
 	transition: opacity 750ms ease-out, transform 750ms cubic-bezier(0.2, 0, 0, 1);
 }
 
-.loopin-benefits__item[data-reveal],
-.loopin-why__item[data-reveal],
-.loopin-post-grid > .wp-block-post[data-reveal] {
+/* Only before they appear, so revealed cards sit in place and hover still works */
+.loopin-benefits__item[data-reveal]:not(.is-revealed),
+.loopin-why__item[data-reveal]:not(.is-revealed),
+.loopin-post-grid > .wp-block-post[data-reveal]:not(.is-revealed) {
 	transform: translateY(32px) scale(0.97);
 }
 

@@ -48,7 +48,7 @@ I built this project end to end as the developer:
 
 - 🎨 Dark and gold design with global styles editable in the Site Editor
 - 🧱 Every section is a block pattern that can be added, moved or removed
-- 🧩 10 service pages: Social Media Marketing, Meta Ads, Google Ads, SEO, ChatGPT Ads, Video Production, LinkedIn Marketing, Website Development, AD Commercials, Spotify Ads
+- 🧩 10 service pages: Social Media Marketing, Meta Ads, Google Ads, SEO, ChatGPT Ads, Video Production, LinkedIn Marketing, Website Development, Influencer Marketing, Spotify Ads
 - 📰 Blog with featured post, category filter buttons, 3-column grid and page numbers
 - ⏱️ Automatic read time, related posts and reading progress bar on blog posts
 - 📑 Table of contents on long blog posts
