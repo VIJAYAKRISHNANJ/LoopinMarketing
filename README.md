@@ -1,67 +1,201 @@
-# Loopin Marketing website
+# ♾️ Loopin Marketing Website
 
-A custom WordPress block theme I built for **Loopin Marketing**, a digital marketing agency in Chennai.
+A custom WordPress block theme I designed and developed for **Loopin Marketing**, a digital marketing agency in Chennai. The client runs the whole site from WordPress with no coding: he publishes blogs, edits pages and reads enquiries, and every change is live on the website straight away.
 
-**Live site:** https://loopinmarketing.com
+## 🚀 Live Website
 
-The client runs the whole site from WordPress with no coding: he writes and publishes blog posts, edits page text and images, and reads enquiries, and every change shows on the live site straight away.
+🔗 [**https://loopinmarketing.com**](https://loopinmarketing.com)
 
-## My role
+---
+
+## 👨‍💻 My Role
 
 I built this project end to end as the developer:
 
-- Wrote the requirements document (FRD) and a 15-phase build plan with the client
-- Designed and coded the custom "Loopin" block theme (no page builder)
-- Set up WordPress, hosting, the domain, SSL, email, SEO, security and backups
-- Tested on desktop, tablet and phone, and wrote a step-by-step guide for the client
+- 📋 Wrote the requirements document (FRD) and a 15-phase build plan with the client
+- 🎨 Designed and coded the custom "Loopin" block theme (no page builder)
+- ⚙️ Set up WordPress, hosting, the domain, SSL, email, SEO, security and backups
+- 🧪 Tested on desktop, tablet and phone
+- 📖 Wrote a step-by-step website guide and handed the site over to the client
 
-## Pages
+---
 
-- **Home:** hero, services, why choose us, latest blogs, call to action
-- **Services:** numbered list of 10 services, each with its own detail page
-- **Blogs:** featured newest post, category filter buttons, 3-column grid, page numbers
-- **Blog post:** read time, related posts, reading progress bar, table of contents on long posts
-- **Contact:** enquiry form, contact details, WhatsApp, Google Maps link
-- **Privacy Policy, Terms of Use, 404 page**
+## 📸 Screenshots
 
-## Features
+### 🏠 Home Page
 
-- Dark and gold design with global styles the client can change in the Site Editor
-- Every section is a block pattern the client can add, move or remove
-- Built-in contact form: saves each enquiry in WordPress, emails it, and blocks spam with a hidden trap field, a time check and a rate limit (no plugin, no puzzle)
-- Private "Enquiries" section in wp-admin with an unread count
-- First-visit offer popup the client edits in WordPress
-- Floating WhatsApp button
-- Scroll and hover animations that switch off for "reduce motion" users
-- Sticky header, mobile menu, current page shown in gold
-- Uploaded images converted to WebP; LiteSpeed Cache; XML-RPC off
-- SEO with Rank Math: titles, descriptions, sitemap and business schema on every page
+![Home Page](screenshots/home.png)
 
-## Tech
+### 🧩 Services Page
 
-| Area | Used |
+![Services Page](screenshots/services.png)
+
+### 📄 Service Detail Page
+
+![Service Detail Page](screenshots/service-page.png)
+
+### ✉️ Contact Page
+
+![Contact Page](screenshots/contact.png)
+
+### 📱 Mobile View
+
+<img src="screenshots/mobile-home.png" alt="Mobile View" width="320">
+
+---
+
+## ✨ Features
+
+- 🎨 Dark and gold design with global styles editable in the Site Editor
+- 🧱 Every section is a block pattern that can be added, moved or removed
+- 🧩 10 service pages: Social Media Marketing, Meta Ads, Google Ads, SEO, ChatGPT Ads, Video Production, LinkedIn Marketing, Website Development, AD Commercials, Spotify Ads
+- 📰 Blog with featured post, category filter buttons, 3-column grid and page numbers
+- ⏱️ Automatic read time, related posts and reading progress bar on blog posts
+- 📑 Table of contents on long blog posts
+- ✉️ Built-in contact form that saves every enquiry in WordPress and emails it
+- 🛡️ Spam protection without puzzles: hidden trap field, time check and rate limit
+- 📥 Private "Enquiries" section in wp-admin with an unread count
+- 🎁 First-visit offer popup, edited in WordPress
+- 💬 Floating WhatsApp button
+- ✨ Scroll and hover animations, switched off for "reduce motion" users
+- 📌 Sticky header, mobile menu, current page shown in gold
+- 🖼️ Uploaded images converted to WebP automatically
+- 🔍 SEO with Rank Math: titles, descriptions, sitemap and business schema
+- 🔒 Wordfence security, UpdraftPlus backups, theme file editing turned off
+- 📱 Fully responsive on phone, tablet and desktop
+
+---
+
+## 📝 Managing the Website
+
+Everything is done in WordPress, no code needed:
+
+| Task | Where in WordPress |
 |---|---|
-| CMS | WordPress (block theme, `theme.json`, templates, parts, patterns) |
-| Code | PHP, HTML, CSS, vanilla JavaScript |
-| Hosting | Hostinger (LiteSpeed), deployed with Git over SSH and WP-CLI |
-| Plugins | Rank Math, LiteSpeed Cache, Wordfence, UpdraftPlus, WP Mail SMTP, Table of Contents Plus |
+| Write, edit, schedule or delete a blog | Posts |
+| Edit page text and images | Pages |
+| Read contact form enquiries | Enquiries |
+| Change the offer popup | Patterns → Offer popup |
+| Change colours and fonts | Appearance → Editor → Styles |
+| Change the enquiry email address | Settings → General |
 
-## Folder structure
+---
 
+## 🛠️ Tech Stack
+
+- WordPress (block theme)
+- PHP
+- HTML
+- CSS
+- JavaScript
+- theme.json
+- Rank Math SEO
+- LiteSpeed Cache
+- Wordfence
+- UpdraftPlus
+- WP Mail SMTP
+- Hostinger hosting
+- Git and WP-CLI
+
+---
+
+## 📦 Installation
+
+1. Download or clone this repository into `wp-content/themes/loopin`:
+
+```bash
+git clone https://github.com/VIJAYAKRISHNANJ/Loopinmarketing.git loopin
 ```
-style.css        theme header
-theme.json       colours, fonts, sizes, spacing
-functions.php    loads everything below
-inc/             services, contact form, enquiries, blog helpers, popup, WhatsApp button, performance
-patterns/        every page section as a block pattern
-templates/       front page, pages, blog list, archive, single post, 404
-parts/           header and footer
-assets/          CSS and JavaScript
-tools/           one-time setup scripts run with WP-CLI on the server
+
+2. In WordPress, go to **Appearance → Themes** and activate **Loopin**.
+3. Optional: run the setup scripts in `tools/` with WP-CLI to create the service pages, legal pages and SEO settings:
+
+```bash
+wp eval-file wp-content/themes/loopin/tools/create-service-pages.php
 ```
 
-## Note
+---
 
-The site content and brand belong to Loopin Marketing. This copy of the theme code is shared with the client's permission as part of my portfolio.
+## 🚢 Deployment
 
-Built by **Vijaya Krishnan J** · [GitHub](https://github.com/VIJAYAKRISHNANJ)
+The live site pulls this repository on the server:
+
+```bash
+git pull
+wp litespeed-purge all
+```
+
+---
+
+## 📁 Project Structure
+
+```text
+loopin/
+├── assets/
+│   ├── css/
+│   │   └── theme.css
+│   └── js/
+│       ├── contact.js
+│       ├── motion.js
+│       ├── navigation.js
+│       └── offer.js
+├── inc/
+│   ├── blog.php
+│   ├── contact.php
+│   ├── contact-details.php
+│   ├── enquiries.php
+│   ├── legal-content.php
+│   ├── offer-popup.php
+│   ├── performance.php
+│   ├── service-details.php
+│   ├── service-page.php
+│   ├── services.php
+│   └── whatsapp-button.php
+├── parts/
+├── patterns/
+├── screenshots/
+├── templates/
+├── tools/
+├── functions.php
+├── style.css
+└── theme.json
+```
+
+---
+
+## 📊 How It Works
+
+1. 📝 Write or edit content in WordPress
+2. 🎨 The Loopin theme lays it out in the dark and gold design
+3. ⚡ LiteSpeed Cache clears itself and the change is live in seconds
+4. ✉️ Visitors send enquiries through the contact form or WhatsApp
+5. 📥 Enquiries arrive by email and are saved in WordPress
+
+---
+
+## 🎯 Project Purpose
+
+The Loopin Marketing website presents the agency's services, shares marketing insights through the blog, and turns visitors into enquiries, while staying simple enough to run without a developer.
+
+---
+
+## 📞 Client
+
+- 🌐 Website: [loopinmarketing.com](https://loopinmarketing.com)
+- 📸 Instagram: [@loopin.marketing](https://www.instagram.com/loopin.marketing/)
+- 💼 LinkedIn: [Loopin Marketing](https://www.linkedin.com/company/loopin-marketing/)
+- 💬 WhatsApp: [Chat with us](https://wa.me/919361735234)
+
+---
+
+## 👨‍💻 Author
+
+**Vijaya Krishnan J**
+
+- GitHub: [https://github.com/VIJAYAKRISHNANJ](https://github.com/VIJAYAKRISHNANJ)
+
+---
+
+The site content and brand belong to Loopin Marketing. This code is shared with the client's permission as part of my portfolio.
+
+⭐ If you found this project useful, consider giving it a star!
